@@ -1,0 +1,78 @@
+<section class="product-list-page">
+  <div class="toolbar">
+    <h2>Featured Products</h2>
+
+    @if (products.hasValue()) {
+      <div class="filters">
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search products..."
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          aria-label="Search products"
+        />
+
+        <select
+          class="category-select"
+          [value]="selectedCategory()"
+          (change)="onCategoryChange($event)"
+          aria-label="Filter by category"
+        >
+          <option value="all">All Categories</option>
+          @for (category of categories(); track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+
+  @if (products.isLoading()) {
+    <p class="status-message">Loading products...</p>
+  } @else if (products.error()) {
+    <div class="error-box" role="alert">
+      <p>Failed to load products. Please try again.</p>
+      <button type="button" class="retry-btn" (click)="products.reload()">
+        Retry
+      </button>
+    </div>
+  } @else if (filteredProducts().length === 0) {
+    <p class="status-message">No products match your search.</p>
+  } @else {
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <article class="product-card">
+          <div class="product-body">
+            <img
+              [src]="product.image"
+              [alt]="product.title"
+              class="product-image"
+            />
+            <span class="product-category">{{ product.category }}</span>
+            <h3 class="product-title">{{ product.title }}</h3>
+          </div>
+
+          <div class="product-footer">
+            <div class="price-row">
+              <p class="product-price">{{ product.price | currency }}</p>
+              @if (getQuantityInCart(product.id) > 0) {
+                <span class="in-cart-badge">
+                  {{ getQuantityInCart(product.id) }} in cart
+                </span>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="add-to-cart-btn"
+              (click)="cartService.addToCart(product)"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

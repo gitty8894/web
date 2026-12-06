@@ -1,0 +1,8 @@
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #1e293b; color: white;">
+  <a routerLink="/" style="color: white; text-decoration: none; font-size: 1.5rem; font-weight: bold;">
+    🛍️ MyShop
+  </a>
+  <a routerLink="/cart" style="background: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: bold;">
+    Cart ({{ cartService.totalCount() }})
+  </a>
+</nav>
